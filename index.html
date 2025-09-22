@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Mariner</title>
+    <link rel="stylesheet" href="index.css">
+    <script type="importmap">
+        {
+          "imports": {
+            "@google/genai": "https://esm.sh/@google/genai@^0.12.0"
+          }
+        }
+    </script>
+    <script type="module" src="index.tsx"></script>
+</head>
+<body>
+    <header>
+        <h1>⛵ Gemini Mariner</h1>
+    </header>
+    <main>
+        <div id="spreadsheet-container">
+            <div id="table-actions">
+                <button id="add-row-btn">Add Row</button>
+                <button id="add-col-btn">Add Column</button>
+            </div>
+            <div id="grid-wrapper">
+                <div id="grid"></div>
+            </div>
+        </div>
+        <div id="controls-container">
+            <h2>Prompt</h2>
+            <p>Describe what you want to do with the data in the table.</p>
+            <textarea id="prompt-input" placeholder="e.g., 'Summarize the data in column B' or 'Fill column C with the sum of A and B for each row'" rows="5"></textarea>
+            <button id="generate-btn">
+                <span id="btn-text">Generate</span>
+                <span id="btn-loader" class="loader hidden"></span>
+            </button>
+            <div id="output-container">
+                <h2>Response</h2>
+                <pre id="output-content"></pre>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
